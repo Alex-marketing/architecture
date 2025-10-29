@@ -1,0 +1,54 @@
+@use 'helpers' as *;
+
+body {
+  font-family: "Roboto", sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.5;
+
+  background-color: var(--color-black);
+}
+
+main {
+	flex: 1 1 auto;
+}
+
+h1 {
+  font-size: rem(85);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: rem(42);
+  font-weight: 300;
+}
+
+h3 {
+  font-size: rem(28);
+  font-weight: 300;
+}
+
+h4 {
+  font-size: rem(18);
+}
+
+h5 {
+  font-size: rem(24);
+}
+
+a {
+  color: var(--color-white);
+}
+
+button {
+  border: none;
+}
+
+.header__menu a:hover {
+  opacity: 0.7;
+}
+
+h1, h2, h3, h4, h5, h6, p {
+  color: var(--color-white);
+}

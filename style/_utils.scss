@@ -1,0 +1,46 @@
+@use 'helpers' as *;
+
+.container {
+  max-width: 1740px;
+  margin: 0 auto; /* сверху и снизу отступы по 0, слева и справа отступы автоматически */
+  padding: 0 10px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.wrapper {
+	display: flex;
+	flex-direction: column;
+}
+
+.btn {
+  padding: 20px 49px ;
+  font-size: rem(18);
+  text-transform: uppercase;
+  line-height: 1.16;
+}
+
+.white-hover:hover {
+  color: var(--color-white);
+  background-color: var(--color-black);
+  transition: 0.3;
+}
+
+.logo {
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--color-white);
+}
+
+._visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    border: 0 !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+    clip-path: inset(100%) !important;
+    clip: rect(0 0 0 0) !important;
+    overflow: hidden !important;
+}

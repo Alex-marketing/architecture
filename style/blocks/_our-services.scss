@@ -1,0 +1,21 @@
+@use '../helpers' as *;
+
+.our-services {
+  &__container {
+    padding: 150px 0 195px 0;
+  }
+
+  &__title {
+    margin-bottom: 60px;
+  }
+
+  &__line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+/*     max-width: 30px; */
+
+    padding-inline: 20px 54px;
+  }
+}
