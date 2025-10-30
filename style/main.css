@@ -247,6 +247,9 @@ svg * {
   --color-grey: #d9d9d9;
 }
 
+/* миксин для квадрата */
+/* скрыть элемент */
+/* показать элемент */
 .container {
   max-width: 1740px;
   margin: 0 auto; /* сверху и снизу отступы по 0, слева и справа отступы автоматически */
@@ -334,6 +337,8 @@ a {
 
 button {
   border: none;
+  padding: 0;
+  background-color: transparent;
 }
 
 .header__menu a:hover {
@@ -361,75 +366,65 @@ h1, h2, h3, h4, h5, h6, p {
 .header__menu {
   justify-self: start;
 }
-.header__burger {
-  display: none;
-  position: relative;
-  z-index: 100;
-  align-items: center;
-  justify-content: flex-end;
-  background-color: inherit;
-  width: 30px;
-  height: 30px;
-  padding: 0px;
-}
-@media (max-width: 1040px) {
-  .header__burger {
-    display: flex;
+@media (max-width: 1200px) {
+  .header__menu {
+    padding: 20px 0 20px 0;
   }
 }
-.header__burger-active span {
-  transform: scale(0);
+.header__burger {
+  display: none; /* на больших экранах кнопки не должно быть видно */
+  justify-content: center;
+  align-items: center;
+  width: 35px; /* длина кнопки */
+  height: 30px; /* высота кнопки */
+  position: relative; /* нужно для создания after и before */
+  z-index: 100; /* кнопка будет поверх мобильного меню */
+}
+@media (max-width: 1200px) {
+  .header__burger {
+    display: flex; /* появляется на экранах 1200px и меньше */
+  }
 }
 .header__burger::after, .header__burger::before {
   content: "";
   position: absolute;
-  background-color: var(--color-white);
-  height: 3px;
+  right: 0;
+  left: 0;
+  height: 2px;
   width: 100%;
-  transition: all 0.3s ease 0s;
+  background-color: var(--color-white);
 }
 .header__burger::after {
-  top: 0;
-}
-.header__burger-active::after {
-  bottom: 50%;
-  top: 12px;
-  transform: rotate(45deg) translate(0, 50%);
+  top: 0; /* линия размещается сверху */
 }
 .header__burger::before {
-  bottom: 0;
-}
-.header__burger-active::before {
-  top: 50%;
-  transform: rotate(-45deg) translate(0, -50%);
+  bottom: 0; /* линия размещается снизу */
 }
 .header__burger-line {
-  height: 3px;
-  width: 100%;
-  background-color: var(--color-white);
-  transform: scale(1);
-  transition-duration: 0.3s;
+  height: 2px; /* высота линии */
+  width: 100%; /* длина линии 100% от ширины button */
+  background-color: var(--color-white); /* цвет линии */
+}
+@media (max-width: 1200px) {
+  .header__list.active {
+    transform: translateY(0); /* меню появляется */
+  }
 }
 .header__list {
   display: flex;
   gap: 20px;
 }
-@media (max-width: 1040px) {
+@media (max-width: 1200px) {
   .header__list {
-    position: fixed;
-    display: none;
-    top: 50px;
-    width: 35%;
-    height: 100vh;
-    background: var(--color-black-backgorund);
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-black-backgorund);
     flex-direction: column;
-    padding: 80px 20px 20px;
-    box-shadow: -2px 0 10px var(--color-black-backgorund);
-    transition: left 0.3s ease;
+    justify-content: center;
+    align-items: center;
+    transform: translateY(-100%); /* меню скрывается по оси Y */
+    transition: transform 0.3s ease-in-out; /* плавность анимации. Длительность 0.3с */
   }
-}
-.header__list-open {
-  display: flex;
 }
 .header__logo {
   justify-self: center;
@@ -445,6 +440,18 @@ h1, h2, h3, h4, h5, h6, p {
   display: flex;
   align-items: center;
   gap: 9px;
+}
+@media (max-width: 760px) {
+  .header__phone-icon {
+    width: 20; /* задаётся длина элемента из переменной */
+    aspect-ratio: 1;
+    /*       width: 20px; */
+  }
+}
+@media (max-width: 760px) {
+  .header__contact-link span {
+    display: none;
+  }
 }
 
 .welcome {

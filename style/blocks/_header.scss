@@ -9,7 +9,6 @@
   width: 100%;
   z-index: 1000;
 
-
   &__container {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
@@ -18,65 +17,53 @@
 
   &__menu {
     justify-self: start;
-  }
 
-  &__burger {
-    display: none; /* на больших экранах бургер отключен */
-    position: relative; 
-    z-index: 100;
-    align-items: center;
-    justify-content: flex-end;
-    background-color: inherit;
-    width: 30px;
-    height: 30px;
-    padding: 0px;
-    
-
-    @media (max-width: 1040px) {
-      display: flex; /* на 1040 появляется бургер */
+    @media (max-width: 1200px) {
+      padding: 20px 0 20px 0;
     }
   }
 
-  &__burger-active span {
-    transform: scale(0);
+  &__burger {
+    display: none; /* на больших экранах кнопки не должно быть видно */
+    justify-content: center;
+    align-items: center;
+    width: 35px; /* длина кнопки */
+    height: 30px; /* высота кнопки */
+    position: relative; /* нужно для создания after и before */
+    z-index: 100; /* кнопка будет поверх мобильного меню */
+
+    @media (max-width: 1200px) {
+      display: flex; /* появляется на экранах 1200px и меньше */
+    }
   }
 
   &__burger::after, &__burger::before {
     content: "";
     position: absolute;
-    background-color: var(--color-white);
-    height: 3px;
+    right: 0;
+    left: 0;
+    height: 2px;
     width: 100%;
-    transition:  all 0.3s ease 0s;
+    background-color: var(--color-white);
   }
 
-   &__burger::after {
-    top: 0;
-   }
+  &__burger::after {
+    top: 0; /* линия размещается сверху */
+  }
 
-   &__burger-active::after {
-    bottom: 50%;
-    top: 12px;
-    transform: rotate(45deg) translate(0, 50%);
-   }
-
-   &__burger::before {
-    bottom: 0;
-   }
-
-   &__burger-active::before {
-    top: 50%;
-    transform: rotate(-45deg) translate(0, -50%);
-   }
+  &__burger::before {
+    bottom: 0; /* линия размещается снизу */
+  }
 
   &__burger-line {
-    height: 3px;
-    width: 100%;
-    background-color: var(--color-white);
-    transform: scale(1);
-    transition-duration: 0.3s;
+    height: 2px; /* высота линии */
+    width: 100%; /* длина линии 100% от ширины button */
+    background-color: var(--color-white); /* цвет линии */
+  }
 
-    @media (max-width: 767px) {
+  &__list.active {
+    @media (max-width: 1200px) {
+      transform: translateY(0); /* меню появляется */
     }
   }
 
@@ -84,22 +71,16 @@
     display: flex;
     gap: 20px;
 
-    @media (max-width: 1040px) {
-      position: fixed;
-      display: none; /* изначально плашка выпадающего меню скрыта */
-      top: 50px;
-      width: 35%;
-      height: 100vh;
-      background: var(--color-black-backgorund);
+    @media (max-width: 1200px) {
+      position: absolute;
+      inset: 0;
+      background-color: var(--color-black-backgorund);
       flex-direction: column;
-      padding: 80px 20px 20px;
-      box-shadow: -2px 0 10px var(--color-black-backgorund);
-      transition: left 0.3s ease;
+      justify-content: center;
+      align-items: center;
+      transform: translateY(-100%); /* меню скрывается по оси Y */
+      transition: transform .3s ease-in-out; /* плавность анимации. Длительность 0.3с */
     }
-  }
-
-    &__list-open {
-    display: flex;
   }
 
   &__logo {
@@ -118,6 +99,21 @@
   &__contact-link {
     display: flex;
     align-items: center;
-    gap: 9px
+    gap: 9px;
+  }
+
+  &__phone-icon {
+    @media (max-width: 760px) {
+      @include square(20);
+/*       width: 20px; */
+
+    }
+  }
+
+  &__contact-link span {
+    @media (max-width: 760px) {
+      display: none;
+    }
   }
 }
+

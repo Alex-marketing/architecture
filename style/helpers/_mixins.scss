@@ -1,2 +1,19 @@
+@use 'sass:math';
 
+/* миксин для квадрата */
+@mixin square($size) {
+	width: $size; /* задаётся длина элемента из переменной */
+	aspect-ratio: 1;
+}
 
+/* скрыть элемент */
+@mixin hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* показать элемент */
+@mixin show {
+  opacity: 1;
+  visibility: visible;
+}
